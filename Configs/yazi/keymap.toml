@@ -132,7 +132,7 @@ desc = "Close current tab"
 
 [[mgr.prepend_keymap]]
 on = ["<C-z>"]
-run = '''shell 'rio --title="compress" -e "$HOME/.config/yazi/scripts/compress" %s' '''
+run = '''shell 'ghostty --title="compress" -e "$HOME/.config/yazi/scripts/compress" %s' '''
 desc = "Archive selected files"
 
 [[mgr.prepend_keymap]]
@@ -201,12 +201,12 @@ run = "plugin mount"
 
 [[mgr.prepend_keymap]]
 on = ["<F9>"]
-run = "shell 'rio --working-dir=%{cwd}' --orphan"
+run = "shell 'ghostty --working-directory=%{cwd}' --orphan"
 desc = "Launch terminal"
 
 [[mgr.prepend_keymap]]
 on = ["e"]
-run = "shell 'rio --working-dir=%{cwd} -e micro %s' --orphan"
+run = "shell 'ghostty --working-directory=%{cwd} -e micro %s' --orphan"
 desc = "Edit in terminal"
 
 [[mgr.prepend_keymap]]
@@ -220,6 +220,6 @@ run = 'shell "for file in %s; do if [ -x \"$file\" ]; then chmod -x \"$file\"; e
 desc = "Toggle executable permission for multiple files"
 
 [[mgr.prepend_keymap]]
-on = ["<C-x>"]
-run = '''shell 'sh ~/.config/yazi/scripts/extract "%s"' '''
+on   = ["<C-x>"]
+run  = '''shell '~/.config/yazi/scripts/extract %s' '''
 desc = "Extract selected archives"
