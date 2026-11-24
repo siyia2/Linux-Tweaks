@@ -1,58 +1,35 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# Loop through all provided files
 for f in "$@"; do
-    case "$f" in
+    # Convert only the filename/extension check to lowercase
+    lower_f="${f,,}"
+
+    case "$lower_f" in
         *.tar.bz|*.tar.bz2|*.tbz|*.tbz2)
-            if tar xjvf "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(tar xjvf "$f") ;;
         *.tar.gz|*.tgz)
-            if tar xzvf "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(tar xzvf "$f") ;;
         *.tar.xz|*.txz)
-            if tar xJvf "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(tar xJvf "$f") ;;
         *.tar.zst|*.tzst)
-            if tar --use-compress-program=unzstd -xvf "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(tar --use-compress-program=unzstd -xvf "$f") ;;
         *.zip)
-            if unzip -o "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(unzip -o "$f") ;;
         *.bz2)
-            if bzip2 -dk "$f"; then
-            	notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-                else
-                    notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-                fi ;;
+            cmd=(bzip2 -dk "$f") ;;
         *.rar)
-            if unrar x "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(unrar x "$f") ;;
         *.7z)
-            if 7z x -y "$f"; then
-                notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
-            else
-                notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
-            fi ;;
+            cmd=(7z x -y "$f") ;;
         *)
-            echo -e "\nFailed to extract '$f'...\n"
-            notify-send -t 3000  "Extraction Failed" "Unsupported file format for $f." ;;
+            echo -e "\nUnsupported format: '$f'\n"
+            notify-send -t 3000 "Extraction Failed" "Unsupported file format for $f."
+            continue ;;
     esac
+
+    if "${cmd[@]}"; then
+        notify-send -t 3000 "Extraction Successful" "File $f extracted successfully."
+    else
+        notify-send -t 3000 "Extraction Failed" "Failed to extract $f."
+    fi
 done
