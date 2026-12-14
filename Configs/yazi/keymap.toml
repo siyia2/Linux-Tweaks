@@ -112,8 +112,8 @@ desc = "Clear selection"
 
 [[mgr.prepend_keymap]]
 on = ["<C-f>"]
-run = "search fd --smart"
-desc = "Search"
+run = "plugin fzf"
+desc = "Fuzzy find"
 
 [[mgr.prepend_keymap]]
 on = ["f"]
