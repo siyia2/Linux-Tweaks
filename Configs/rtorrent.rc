@@ -1,10 +1,10 @@
 # rTorrent configuration (standard upstream rTorrent, not rTorrent-PS)
 
 ## Paths and session
-execute.throw = mkdir,-p,/mnt/D/.rtorrent/session,/mnt/D/.rtorrent/log,/mnt/D/Torrents
-session.path.set = /mnt/D/.rtorrent/session/
+execute.throw = mkdir,-p,/mnt/HDD/.rtorrent/session,/mnt/HDD/.rtorrent/log,/mnt/HDD/Torrents
+session.path.set = /mnt/HDD/.rtorrent/session/
 session.use_lock.set = yes
-directory.default.set = /mnt/D/Torrents/
+directory.default.set = /mnt/HDD/Torrents/
 system.cwd.set = (directory.default)
 system.umask.set = 022
 
@@ -55,7 +55,7 @@ pieces.hash.on_completion.set = yes
 ## Scheduled tasks
 schedule = low_diskspace,15,60,((close_low_diskspace,1000M))
 schedule = session_save,1200,14400,((session.save))
-schedule = watch_directory_Firefox_Downloads,10,10,"load.start=/mnt/D/Firefox_Downloads/*.torrent,d.directory.set=/mnt/D/Torrents/"
+schedule = watch_directory_Downloads,10,10,"load.start=/mnt/HDD/Downloads/*.torrent,d.directory.set=/mnt/HDD/Torrents/"
 
 ## Main view: ascending name order
 view.sort_current = main,less=d.name=
