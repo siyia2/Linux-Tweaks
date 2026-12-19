@@ -24,9 +24,7 @@ set $menu wmenu-run -f "Ubuntu 12" -N "#1B2632" -M "#293B4C" -m "#1793D1" -p wme
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Wallpaper is managed by wallpaper-rotate.sh.
-
-exec_always ~/.config/sway/wallpaper-rotate.sh
-
+exec_always ~/.config/sway/wallpaper-restart.sh
 #
 # Example configuration:
 #
