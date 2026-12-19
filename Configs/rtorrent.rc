@@ -9,6 +9,7 @@ system.cwd.set = (directory.default)
 system.umask.set = 022
 
 ## Listening and discovery
+network.bind_address.set = 172.16.0.2
 network.listen.port.range.set = 50000-50100
 network.listen.port.random.set = yes
 dht.mode.set = auto
@@ -42,7 +43,7 @@ group.seeding.ratio.enable =
 ## Storage and memory
 system.file.allocate.set = yes
 pieces.hash.on_completion.set = yes
-# Use libtorrent defaults while investigating the startup segfault.
+# Use libtorrent defaults while investigating the shutdown segfault.
 # Restore these individually only after confirming stable startup and exit.
 # pieces.memory.max.set = 512M
 # pieces.preload.type.set = 1
@@ -68,8 +69,8 @@ view.sort = main
 method.set_key = event.download.erased,delete_erased,"execute=rm,-rf,--,$d.base_path="
 
 ## Logging
-method.insert = cfg.logfile,private|const|string,(cat,"/mnt/D/.rtorrent/log/rtorrent-",(system.time),".log")
-log.execute = /mnt/D/.rtorrent/log/execute.log
+method.insert = cfg.logfile,private|const|string,(cat,"/mnt/HDD/.rtorrent/log/rtorrent-",(system.time),".log")
+log.execute = /mnt/HDD/.rtorrent/log/execute.log
 log.open_file = "log",(cfg.logfile)
 log.add_output = "info","log"
 print = (cat,"Logging to ",(cfg.logfile))
