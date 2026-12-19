@@ -1,9 +1,10 @@
 [Unit]
-Description=Enables mglru and mglru oom killer
+Description=Enable multi-generation LRU
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/mglru
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/linux-tweaks-mglru
 
 [Install]
 WantedBy=multi-user.target

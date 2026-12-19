@@ -1,36 +1,28 @@
-#! /bin/sh
-
-#Total sytem ram first in kb and then in mb
-RAM_KB=$(grep MemTotal /proc/meminfo | awk '{print $2}')
-RAM_MB=$(expr $RAM_KB / 1024)
-#Division number, 2 is using  50% of your ram as zram, 4 is going to use 25% of your ram, 1 is going to use all your ram.
-var=2
-#Resulted zram size in MBs
-res=$((RAM_MB / var))
-#Border variable for zram size
-border=0
-
-wait
-modprobe zram
-wait
-echo zstd > /sys/module/zswap/parameters/compressor
-#It is important to set compression alg before the creation of zram device otherwise default compression alg is always used.
-echo zstd > /sys/block/zram0/comp_algorithm
-wait
-
-#If size > 0 echoing the resulted zram size along with a M for megabytes
-if (( "$res" > "$border" )) 
-
-then
-
-echo -e "$res""M" > /sys/block/zram0/disksize ;
-
-fi
- 
-wait
- mkswap --label zram0 /dev/zram0
-wait
- swapon --priority 100 /dev/zram0
-wait
-
-exit
+#!/bin/sh
+set -eu
+case ${1:-start} in
+start)
+    [ ! -e /run/linux-tweaks-zram/device ] || { echo "Existing managed zram state; inspect before restarting" >&2; exit 1; }
+    modprobe zram
+    # Allocate a dedicated device; never reset an existing swap device.
+    size=$(awk '/^MemTotal:/ {printf "%.0f", $2 * 512}' /proc/meminfo)
+    [ "$size" -gt 0 ]
+    device=$(zramctl --find --algorithm zstd --size "$size")
+    if ! mkswap --label linux-tweaks "$device" || ! swapon --priority 100 "$device"; then
+        zramctl --reset "$device"
+        exit 1
+    fi
+    if ! printf '%s\n' "$device" > /run/linux-tweaks-zram/device; then
+        swapoff "$device" && zramctl --reset "$device"
+        exit 1
+    fi
+    ;;
+stop)
+    device=$(cat /run/linux-tweaks-zram/device)
+    case $device in /dev/zram[0-9]*) ;; *) exit 1;; esac
+    swapoff "$device"
+    zramctl --reset "$device"
+    rm -f /run/linux-tweaks-zram/device
+    ;;
+*) exit 2;;
+esac

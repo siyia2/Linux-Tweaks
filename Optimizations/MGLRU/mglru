@@ -1,7 +1,7 @@
-#! /bin/sh
-
-echo 7 | sudo tee /sys/kernel/mm/lru_gen/enabled ;
-
-echo 1000 | sudo tee /sys/kernel/mm/lru_gen/min_ttl_ms ;
-
-exit
+#!/bin/sh
+set -eu
+base=/sys/kernel/mm/lru_gen
+[ -w "$base/enabled" ] || { echo 'MGLRU is unavailable on this kernel' >&2; exit 1; }
+printf '7\n' > "$base/enabled"
+# Avoid forced early OOM caused by a nonzero minimum TTL.
+printf '0\n' > "$base/min_ttl_ms"

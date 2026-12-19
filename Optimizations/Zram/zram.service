@@ -1,9 +1,13 @@
 [Unit]
-Description=Enable Zram
+Description=Linux Tweaks compressed RAM swap
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/zram
+RemainAfterExit=yes
+RuntimeDirectory=linux-tweaks-zram
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/local/sbin/linux-tweaks-zram start
+ExecStop=/usr/local/sbin/linux-tweaks-zram stop
 
 [Install]
 WantedBy=multi-user.target

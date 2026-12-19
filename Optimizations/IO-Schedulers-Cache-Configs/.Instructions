@@ -1,3 +1,1 @@
-To use my configs for I/O scheduling and write-cache, place 60-ioschedulers.rules in /etc/udev/rules.d/
-and sysctl.conf in /etc/ or as /etc/sysctl.d/99-sysctl.conf depending on disto, then sysctl --system as root or reboot.
-If available RAM is <=4GB use the sysctl.conf inside the low RAM scenario folder, in combination with a zram device.
+Use the deployment script to install scheduler rules and one writeback profile. Regular limits are 64 MiB background and 256 MiB foreground; low RAM limits are 16 MiB and 64 MiB with swappiness 100. These are starting points, not universally faster settings. Scheduler rules apply at reboot or device addition/change and only select available schedulers. Review any older 99-sysctl.conf and 61-nvme.rules manually before upgrading; old runtime sysctl values may persist until reboot. Network settings are left to the distribution.

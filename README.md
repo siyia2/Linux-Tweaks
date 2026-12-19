@@ -6,7 +6,6 @@ Hello, this repository aims in trying to help people (and hopefully myself too) 
 
 * Configuration files
 
-* Collection of fixed DSDTS
 
 * Laptop quirks
 
@@ -22,3 +21,9 @@ Hello, this repository aims in trying to help people (and hopefully myself too) 
 
 * Mass Deployment Script for configs | optimizations | wayland desktops
 
+
+## Deployment
+
+Run `bash /path/to/Linux-Tweaks-main/Mass_Deployment_Script.sh` as your regular user. Root operations use sudo. Existing overwritten files receive numbered backups; deployment merges configuration directories and is not transactional. Review personal configuration values before deploying, particularly paths, network settings and desktop commands. Applications must already be installed.
+
+Optimization profiles are optional starting points, not benchmark-proven universal improvements. On upgrades, review old sysctl and udev files and stop any existing zram service before replacing it. Do not use multiple zram managers. Reboot after removing obsolete kernel settings. Local services are installed under `/etc/systemd/system` and helpers under `/usr/local/sbin`.
