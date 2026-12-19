@@ -15,12 +15,16 @@ palette = 12=#1a8fff
 palette = 13=#fd28ff
 palette = 14=#14ffff
 palette = 15=#ffffff
-background = #000000
+background = #0f111a
 foreground = #c6d0f5
 cursor-color = #f2d5cf
 cursor-text = #dddddd
 
-minimum-contrast = 1.1
+minimum-contrast = 0.5
+
+# Legacy widow size
+window-width = 83
+window-height = 25
 
 # Terminal padding
 window-padding-x = 8
@@ -40,21 +44,23 @@ cursor-click-to-move = true
 
 #theme = Darkside
 window-theme = dark
-background-opacity = 0.9
+background-opacity = 0.95
 bold-is-bright = "true"
 font-family = Inconsolata
 font-family-bold = Inconsolata
 font-family-italic = Inconsolata Expanded
 font-family-bold-italic = Inconsolata Expanded
+
 font-style = Regular
 font-style-bold = Bold
 font-style-italic = Regular
 font-style-bold-italic = Bold
+
 font-size = 14
 gtk-titlebar = false
 confirm-close-surface = false
 
-scrollback-limit = 20000
+scrollback-limit = 50000000
 
 resize-overlay = never
 window-vsync = true
