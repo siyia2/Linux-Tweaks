@@ -15,7 +15,7 @@ window#waybar { background: @bg; color: @fg; }
 #memory, #custom-gpusage { padding-left: 9px; }
 #memory, #custom-vram, #custom-zram, #cpu, #custom-temperature, #custom-gpusage, #custom-gputemp { color: @fg; font-weight: normal; }
 #custom-cpu { color: @arch; font-weight: bold; padding-left: 9px; }
-#custom-zram, #custom-cpufan, #custom-gpufan, #custom-mesa, #custom-mic, #network { border-right: 1px solid #465C70; padding-right: 9px; }
+#custom-zram, #custom-cpufan, #custom-gpufan, #custom-mesa, #network { border-right: 1px solid #465C70; padding-right: 9px; }
 #custom-cpufan, #custom-gpufan, #custom-kernel, #custom-mesa { color: @muted; }
 #custom-kb { background: @active; color: #FFFFFF; font-weight: bold; margin: 0; padding: 0 5px; }
 #clock { background: #34495E; color: @fg; font-weight: bold; margin: 0; padding: 0 10px; }
