@@ -1,0 +1,54 @@
+@define-color arch #1793D1;
+@define-color active #168BC6;
+@define-color bg #1B2632;
+@define-color surface #293B4C;
+@define-color fg #E5E9F0;
+@define-color muted #B8C8D8;
+* { border: none; border-radius: 0; font-family: "Ubuntu Medium"; font-size: 14px; min-height: 0; }
+window#waybar { background: @bg; color: @fg; border-top: 1px solid #465C70; }
+#workspaces button { padding: 0 9px; color: #8293A3; background: @surface; }
+#workspaces button.focused { background: @active; color: #F5F7FA; font-weight: normal; }
+#workspaces button:hover { background: #435A70; color: #E5E9F0; box-shadow: none; text-shadow: none; }
+#workspaces button.focused:hover { background: #36ADE8; color: #F5F7FA; }
+#workspaces button.urgent, #workspaces button.urgent:hover { background: #A63D40; color: @fg; }
+#memory, #custom-vram, #custom-zram, #custom-cpu, #cpu, #custom-temperature, #custom-cpufan, #custom-gpusage, #custom-gputemp, #custom-gpufan, #custom-kernel, #custom-mesa, #custom-bt_battery, #pulseaudio, #custom-mic, #network, #custom-kb, #clock, #mode, #battery { padding: 0 5px; }
+#memory, #custom-gpusage { padding-left: 9px; }
+#memory, #custom-vram, #custom-zram, #cpu, #custom-temperature, #custom-gpusage, #custom-gputemp { color: @fg; font-weight: normal; }
+#custom-cpu { color: @arch; font-weight: bold; padding-left: 9px; }
+#custom-zram, #custom-cpufan, #custom-gpufan, #custom-mesa, #custom-mic, #network { border-right: 1px solid #465C70; padding-right: 9px; }
+#custom-cpufan, #custom-gpufan, #custom-kernel, #custom-mesa { color: @muted; }
+#custom-kb { background: @active; color: #FFFFFF; font-weight: bold; margin: 0; padding: 0 5px; }
+#clock { background: #34495E; color: @fg; font-weight: bold; margin: 0; padding: 0 10px; }
+#pulseaudio.muted, #battery.critical { color: #FF7777; }
+#battery.charging { color: #78D6A3; }
+#mode { background: @active; color: #FFFFFF; }
+tooltip { background: @surface; border: 1px solid #465C70; border-radius: 5px; }
+tooltip label { color: @fg; }
+
+/* Keep the right-hand modules flat and aligned. */
+.modules-right, .modules-right > widget { background: @bg; border: none; box-shadow: none; margin: 0; min-height: 0; }
+#pulseaudio { border-left: 1px solid #64748B; padding-left: 9px; }
+
+/* Consistent metric spacing; group edges receive equal inset. */
+#memory, #custom-vram, #custom-zram, #custom-cpu, #cpu,
+#custom-temperature, #custom-cpufan, #custom-gpusage, #custom-gputemp,
+#custom-gpufan { padding: 0 4px; }
+#memory, #custom-cpu, #custom-gpusage { padding-left: 9px; }
+#custom-zram, #custom-cpufan, #custom-gpufan { padding-right: 9px; }
+#custom-cpu { padding-right: 2px; }
+#cpu { padding-left: 2px; }
+
+/* Separate the memory subsystem from the preceding modules. */
+#memory { border-left: 1px solid #465C70; }
+
+/* Network connection state. */
+#network { background: #30433F; color: @fg; }
+#network.disconnected { background: #A63D40; color: #FFFFFF; }
+
+/* Bluetooth battery charge states. */
+#custom-bt_battery.low { background: #D4A72C; color: #1B2632; }
+#custom-bt_battery.critical { background: #A63D40; color: #FFFFFF; }
+
+/* Hardware reading thresholds; label markup retains Arch blue. */
+#memory.warning { color: #D4A72C; }
+#memory.critical { color: #F87171; }

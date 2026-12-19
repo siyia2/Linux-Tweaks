@@ -50,6 +50,10 @@ deploy_wayland() {
     for entry in "$ROOT/Wayland Setup/$1/"*; do
         cp -R --backup=numbered -- "$entry" "$CONFIG/" || return
     done
+    if [[ $1 = Sway ]]; then
+        chmod +x -- "$CONFIG/sway/wallpaper-rotate.sh" "$CONFIG/waybar/modules/"*.sh \
+            "$CONFIG/waybar/modules/arc_gpu_usage" "$CONFIG/waybar/modules/arc_vram_usage" || return
+    fi
 }
 
 root_install() {

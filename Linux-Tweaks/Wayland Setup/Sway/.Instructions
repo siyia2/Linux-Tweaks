@@ -1,0 +1,49 @@
+Config and style css files for sway and waybar, just install Sway and Waybar and place them in ~/.config/sway ~/.config/swaybar and ~/.config/waybar respectively. 
+You can of course tweak the startup programs, wallpaper directory and resolutions to your liking depending on your setup in sway config.
+
+## Essential Packages:
+ttf-roboto
+ttf-ubuntu-font-family
+ttf-font-awesome
+otf-font-awesome
+noto-fonts-emoji
+tbsm
+sway
+waybar
+ghostty
+swaybg
+breeze-gtk
+wmenu
+grim (screenshot functionality)
+slurp (screen selection utility for grim)
+mako (notification system)
+gnome-polkit (pkexec needed by some guis for root access)
+gsettings-desktop-schemas (needed for setting cursor theme)
+
+## Xwayland Packages:
+xorg-server-xwayland
+xhost (needed for xwayland root access)
+
+## Optional Packages:
+yay
+firefox
+thunderbird
+qalculate-gtk
+gammastep (blue light filter, uses config redshift.conf located in this repo)
+doublecmd (file manager)
+steam
+dolphin-emu
+wine
+mpv
+light (control backlight)
+uget (download manager)
+qbittorrent
+htop
+gedit
+geany (text editor)
+
+## Desktop appearance
+Breeze-Dark GTK theme, Ubuntu 11 GTK font, Ubuntu Medium Sway/Waybar fonts.
+Wallpaper rotation uses /mnt/Data/.wp every hour; edit sway/wallpaper-rotate.sh for your own directory.
+Install util-linux (flock), coreutils (shuf), findutils, jq and lm_sensors as needed.
+Log out and back in after deployment to start wallpaper rotation. Review hardware sensor paths, network interface and startup applications before use.

@@ -1,0 +1,303 @@
+{
+    "position": "bottom",
+    "layer": "bottom",
+    	
+	"height": 30,
+    //"modules-left": ["hyprland/workspaces"],
+    //"modules-left": ["dwl/tags"],
+	"modules-left": ["sway/workspaces"],
+    "modules-center": ["memory", "custom/vram", "custom/zram","custom/cpu","cpu","custom/temperature","custom/cpufan","custom/gpusage","custom/gputemp","custom/gpufan"],
+    "modules-right": ["custom/kernel","custom/mesa","custom/bt_battery","pulseaudio","custom/mic","network","custom/kb","clock"],
+    "sway/window": {
+        "max-length": 1920
+    },
+
+
+//MEM STUFF
+
+"memory": {
+    "interval": 5,
+    "format": "<span foreground='#1793D1' weight='bold'>RAM:</span> {}%",
+    "states": {"warning": 76, "critical": 90},
+		"tooltip": false,
+    "tooltip-format": "System memory usage\nWarning: >75%\nCritical: ≥90%\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/zram": {
+	"restart-interval": 5,
+        "exec": "~/.config/waybar/modules/metric_color.sh memory ~/.config/waybar/modules/zram.sh",
+	"format": "<span foreground='#1793D1' weight='bold'>ZRAM:</span> {}",
+		"tooltip": false,
+    "tooltip-format": "Compressed RAM swap\nWarning: >75%\nCritical: ≥90%\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+
+
+//CPU STUFF
+
+"custom/cpu": {
+  "format": "CPU:",
+  "on-click": "killall btop & ghostty --title='btop' -e btop",
+		"tooltip": false,
+    "tooltip-format": "Central processing unit (CPU)\nClick: Task Manager"
+},
+
+"cpu": {
+    "interval": 2,
+    "format": "{usage}%",
+		"tooltip": false,
+    "tooltip-format": "Processor utilization\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/cpufan": {
+	"restart-interval": 2,
+        "exec": "~/.config/waybar/modules/cpu_fan.sh",
+	"format": "{} rpm",
+		"tooltip": false,
+    "tooltip-format": "CPU fan speed (RPM)\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/temperature": {
+    "interval": 2,
+    "exec": "~/.config/waybar/modules/metric_color.sh temperature ~/.config/waybar/modules/cpu_temp.sh",
+    "format": "{}°C",
+    "tooltip": false,
+    "tooltip-format": "CPU temperature\nWarning: ≥80°C\nCritical: ≥90°C\nClick: Task Manager",
+    "on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+
+"custom/kernel": {
+  "restart-interval": 99,
+  "exec": "uname -r | cut -d '-' -f1",
+  "format": "🐧 {}",
+   "on-click": "pamac-manager",
+		"tooltip": true,
+    "tooltip-format": "Linux kernel: {}\nClick to open Package Manager"
+},
+
+"custom/mesa": {
+  	"restart-interval": 99,
+  "exec": "glxinfo -B | sed -n 's/^ *Version: *//p' | head -n1",
+  "format": "⚙️ {}",
+    "on-click": "pamac-manager",
+		"tooltip": true,
+    "tooltip-format": "Mesa graphics driver: {}\nClick to open Package Manager"
+},
+
+// GPU STUFF
+
+//"custom/gpu": {
+//  "format": "| Gpu:",
+//  "on-click": "killall btop & ghostty --title='btop' -e btop",
+//		"tooltip": false
+//},
+
+"custom/gpusage": {
+	"restart-interval": 2,
+        "exec": "~/.config/waybar/modules/arc_gpu_usage -e rcs -i 1000 -d 30000 -a 2 -m 95",
+	"format": "<span foreground='#1793D1' weight='bold'>GPU:</span> {}",
+		"tooltip": false,
+    "tooltip-format": "Graphics processor utilization\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/gpufan": {
+	"restart-interval": 2,
+        "exec": "~/.config/waybar/modules/gpu_fan.sh",
+	"format": "{} rpm",
+		"tooltip": false,
+    "tooltip-format": "GPU fan speed (RPM)\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/vram": {
+		"restart-interval": 5,
+		"tooltip": false,
+    "tooltip-format": "Graphics memory usage\nWarning: >75%\nCritical: ≥90%\nClick: Task Manager",
+		"exec": "~/.config/waybar/modules/metric_color.sh memory ~/.config/waybar/modules/arc_vram_usage",
+		"format": "<span foreground='#1793D1' weight='bold'>VRAM:</span> {}",
+		"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/gputemp": {
+	"restart-interval": 2,
+        "exec": "~/.config/waybar/modules/metric_color.sh temperature ~/.config/waybar/modules/gpu_temp.sh",
+	"format": "{}°C",
+		"tooltip": false,
+    "tooltip-format": "GPU temperature\nWarning: ≥80°C\nCritical: ≥90°C\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/gpupower": {
+	"restart-interval": 1,
+        "exec": "~/.config/waybar/modules/gpu_power.sh",
+	"format": "{} ",
+		"tooltip": false,
+    "tooltip-format": "GPU power usage (W)\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+// MISC SW
+
+"hyprland/language": {
+    "format": " {} ",
+    "format-gr": "GR",
+    "format-en": "EN",
+    "on-click": "hyprctl switchxkblayout semico-usb-keyboard-1 next"
+},
+
+"wlr/workspaces": {
+"format": "{name}",
+"on-click": "activate",
+"on-scroll-up": "hyprctl dispatch workspace e+1",
+"on-scroll-down": "hyprctl dispatch workspace e-1"
+},
+
+"custom/packages": {
+"restart-interval": 99,
+"exec": "pacman -Qq | wc -l",
+  "format": " 📦 {} ",
+  "on-click": "pamac-manager",
+		"tooltip": false
+},
+
+"custom/Torrent": {
+	"format": " ↑ ↓",
+		"tooltip": false,
+"on-click": "qbittorrent",
+"on-scroll-down":"swaymsg workspace back_and_forth",
+"on-scroll-up":"swaymsg workspace 5: P2P"
+},
+
+"custom/kb": {
+"exec": "~/.config/waybar/modules/kb_layout.sh",
+  "format": "{}",
+      "on-click": "swaymsg input type:keyboard xkb_switch_layout next",
+		"tooltip": true,
+        "return-type": "json"
+},
+
+    "battery": {
+        "format": "{capacity}% {icon}",
+        "format-icons": ["", "", "", "", ""],
+		"tooltip": false
+    },
+
+"custom/acpi": {
+  "format": " {}  ",
+   "on-click": "wlogout -p layer-shell",
+		"tooltip": false
+},
+
+// MISC HW
+
+"custom/psufan": {
+	"restart-interval": 2,
+        "exec": "~/.config/waybar/modules/psu_fan.sh",
+	"format": " Psu: {} rpm ",
+		"tooltip": false,
+    "tooltip-format": "PSU fan speed (RPM)\nClick: Task Manager",
+"on-click": "killall btop & ghostty --title='btop' -e btop"
+},
+
+"custom/bt_battery": {
+		"restart-interval": 10,
+		"tooltip": true,
+    "return-type": "json",
+		"exec": "~/.config/waybar/modules/battery_bluetooth.sh",
+		"format": "🔋{}%",
+		"on-click": "blueman-manager",
+
+},
+
+
+"network": {
+    "interval": 2,
+    "interface": "enp5s0",
+    "format": "{ipaddr}",
+    "format-wifi": "{essid} ({signalStrength}%) ",
+    "format-ethernet": "🔗",
+    "format-disconnected": "✖️",
+    "tooltip-format": "Network interface: {ifname}\nLocal IP address: {ipaddr}",
+    "tooltip-format-ethernet": "Wired network\nStatus: Connected\nInterface: {ifname}\nLocal IP address: {ipaddr}/{cidr}\nDownload: {bandwidthDownBytes}\nUpload: {bandwidthUpBytes}",
+    "tooltip-format-wifi": "Wireless network\nStatus: Connected\nNetwork: {essid}\nInterface: {ifname}\nLocal IP address: {ipaddr}/{cidr}\nSignal strength: {signalStrength}%\nFrequency: {frequency} GHz\nDownload: {bandwidthDownBytes}\nUpload: {bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Network connection\nStatus: Disconnected\nNo active connection on the configured interface.",
+    "tooltip-format-linked": "Network connection\nStatus: Link detected, no IP address\nInterface: {ifname}",
+	"tooltip": true
+},
+
+  "custom/mic": {
+    "format": "{}",
+    "exec": "~/.config/waybar/modules/mic_status.sh",
+    "interval": 1,
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "tooltip": true,
+    "return-type": "json"
+},
+
+"pulseaudio": {
+	"source-name": "Built-in Audio Analog Stereo",
+    "format": "{volume}% {icon}",
+    "format-source": "",
+    "format-source-muted": "",
+    "format-bluetooth": "{volume}% {icon}",
+    "format-muted": "Muted 🔇",
+    "format-icons": {
+        "default": ["🔈","🔉","🔊"]
+
+
+    },
+    "scroll-step": 1,
+	"on-scroll-down":"pactl set-sink-volume @DEFAULT_SINK@ -5%",
+	"on-scroll-up":"pactl set-sink-volume @DEFAULT_SINK@ +5%",
+	"on-click-middle":"~/.config/waybar/modules/toggle_mute.sh",
+    "on-click": "pavucontrol",
+	"tooltip": true,
+    "tooltip-format": "{desc}\nVolume: {volume}%\nClick to open audio settings\nMiddle-click to toggle output mute (also mutes microphone)\nScroll to adjust volume by 5%"
+},
+// CLOCK/DATE STUFF
+    "clock": {
+        "format": "{:L%a, %d %b %H:%M}",
+        "format-alt": "{:L%A, %d %B, %Y (%R)}",
+        "tooltip": true,
+        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle year view\nScroll: Navigate",
+        "locale": "el_GR.UTF-8",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 1,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "first-day-of-week": 1,
+            "weeks-numbering": "iso",
+           "format": {
+                    "months": "<span color='#E5E9F0'><b>{}</b></span>",
+                    "days": "<span color='#94A3B8'><b>{}</b></span>",
+                    "weeks": "<span color='#1793D1'><b>W{}</b></span>",
+                    "weekdays": "<span color='#67C5F5'><b>{}</b></span>",
+                    "today": "<span color='#1793D1'><b><u>{}</u></b></span>",
+                  },
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+"clock#utc": {
+    "format": "UTC {:%H:%M}",
+   // "on-click": "gsimplecal",
+   // "on-click-right": "killall gsimplecal",
+    "scroll-step": 1,
+    "tooltip-format": "UTC {L:%A, %d %B %Y, %H:%M}",
+    "tooltip": true,
+    "timezone": "UTC",
+    "locale": "el_GR.UTF-8"
+}
+
+}

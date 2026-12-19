@@ -17,13 +17,13 @@ set $right l
 set $term ghostty
 # Your preferred application launcher
 # Note: it's recommended that you pass the final command to sway
-#set $menu bemenu-run -H 25 --fn Ubuntu 12 --tf '#00ff40'  --hf '#FFFFFF' --hb '#008000' -i -w
-set $menu wmenu-run -f "Ubuntu 12" -N "#000000" -M "#000000" -m "#00ff40" -p wmenu-run: -S "#0F7CB0" -s "#FFFFFF" -i
+#set $menu bemenu-run -H 25 --fn Ubuntu 12 --tf '#00ff40'  --hf '#E5E9F0' --hb '#008000' -i -w
+set $menu wmenu-run -f "Ubuntu 12" -N "#1B2632" -M "#293B4C" -m "#1793D1" -p wmenu-run: -S "#168BC6" -s "#E5E9F0" -i
 
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output "*" bg /home/siyia/Pictures/wp7.png fit
+# Wallpaper is managed by wallpaper-rotate.sh.
 #
 # Example configuration:
 #
@@ -45,6 +45,9 @@ scroll_factor 2
 seat seat0 xcursor_theme Pulse-Glass-Sapphire-Regular
 set $gnome-schema org.gnome.desktop.interface
 exec_always {
+    gsettings set $gnome-schema gtk-theme 'Breeze-Dark'
+    gsettings set $gnome-schema font-name 'Ubuntu 11'
+    gsettings set $gnome-schema color-scheme 'prefer-dark'
     gsettings set $gnome-schema cursor-theme 'Pulse-Glass-Sapphire-Regular'
     gsettings set org.gnome.desktop.wm.preferences button-layout ''
 }
@@ -75,26 +78,27 @@ bindsym alt+KP_DELETE seat "*" cursor press button2; seat "*" cursor release but
 font pango: "Ubuntu Medium 10"
 
 # Arch Linux Colors
-set $focused-bg-color    #0F7CB0
-set $text-color          #FFFFFF
-set $indicator           #505050
-set $indicator2          #E1CC4F
+set $focused-bg-color    #168BC6
+set $text-color          #F5F7FA
+set $indicator           #293B4C
+set $indicator2          #67C5F5
 
-set $unfocused-bg-color  #404040
-set $text-color-unfocused #A9A9A9 
-set $indicator-unfocused #505050
+set $unfocused-bg-color  #293B4C
+set $text-color-unfocused #8293A3
+set $indicator-unfocused #465C70
 
 title_align left
 
 # class			border					background					text      				Split Indicator
-client.focused		$indicator				$focused-bg-color				$text-color 				$indicator2
+client.focused		$focused-bg-color				$focused-bg-color				$text-color 				$indicator2
 client.unfocused	$indicator-unfocused			$unfocused-bg-color				$text-color-unfocused 	    		$indicator2
+client.focused_inactive	$indicator-unfocused			$unfocused-bg-color				$text-color-unfocused 	    		$indicator2
 
 ### GAPS
 
 gaps inner 6
-gaps outer -6
-default_border pixel 5
+gaps outer -3
+default_border pixel 2
 
 
 ### STARTUP PROGRAMS
@@ -106,12 +110,12 @@ exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 exec mako
 exec ~/.config/autostart/bluetooth-connect
 #exec swaykbdd
-#exec wpaperd -d
-exec qbittorrent
+exec ~/.config/sway/wallpaper-rotate.sh
 #exec pactl unload-module 6
 #exec pactl set-sink-volume @DEFAULT_SINK@ 100%
 exec gammastep -c ~/.config/redshift.conf
-#exec ghostty --title="~yazi~" -e yazi
+exec sleep 3 && ghostty --title="~rtorrent~" -e rtorrent
+exec sleep 3 && ghostty --title="~yazi~" -e yazi
 
 
 #### WINDOW SETUP
@@ -119,14 +123,15 @@ exec gammastep -c ~/.config/redshift.conf
 for_window [title="Friends List"] move container to workspace 3: 
 for_window [class="steam"] move container to workspace 3: 
 for_window [app_id="uget"] move container to workspace 6: 
+for_window [title="^~rtorrent~$"] move container to workspace 6: 
 for_window [app_id="org.qbittorrent.qBittorrent"] move container to workspace 6:   ; layout tabbed ;
 for_window [app_id="com.transmissionbt.transmission_39_10234301"] move container to workspace 6:   ; layout tabbed ;
 for_window [class="Tixati"] move container to workspace 6:   ; layout tabbed ;
 for_window [app_id="chromium"] move container to workspace 1: 
 for_window [app_id="firefox"] move container to workspace 1: 
 for_window [app_id="firefox-esr"] move container to workspace 1: 
-for_window [app_id="thunderbird"] move container to workspace 1: 
-for_window [app_id="thunderbird"] focus 
+for_window [app_id="org.mozilla.Thunderbird"] move container to workspace 1: 
+for_window [app_id="org.mozilla.Thunderbird"] focus
 for_window [app_id="firefox"] focus
 for_window [app_id="chromium"] focus
 for_window [class="7DaysToDie.x86_64"] move container to workspace 4: 
@@ -136,7 +141,7 @@ for_window [app_id="doublecmd"] move container to workspace 2:   ; layout tab
 for_window [app_id="doublecmd"] focus
 for_window [title="~yazi~"] move container to workspace 2:   ; layout tabbed ;
 for_window [title="~yazi~"] focus
-for_window [class="discord"] move container to workspace 5: 
+for_window [app_id="discord"] move container to workspace 5: 
 for_window [app_id="WebCord"] move container to workspace 5: 
 for_window [class="Skype"] move container to workspace 5: 
 for_window [app_id="mpv"] move container to workspace 4: 
@@ -151,7 +156,6 @@ for_window [title="Worms Armageddon"] move container to workspace 4:  ; layou
 
 ### POWER MANAGEMENT
 
-exec swayidle -w \
 
 bindsym $mod+f11 exec swaylock -e -f -c 000000
 
@@ -164,7 +168,7 @@ for_window [class="dolphin-emu"] inhibit_idle focus
 for_window [class="bhd.exe"] inhibit_idle focus
 for_window [class="steam_proton"] inhibit_idle focus
 for_window [app_id="WebCord"] inhibit_idle focus
-for_window [class="discord"] inhibit_idle focus
+for_window [app_id="discord"] inhibit_idle focus
 for_window [app_id="mpv"] inhibit_idle fullscreen
 #
 # This will lock your screen after 300 seconds of inactivity, then turn off
@@ -176,13 +180,13 @@ for_window [app_id="mpv"] inhibit_idle fullscreen
 ### CUSTOM
 bindsym --to-code {
  $mod+x exec $term
- $mod+f exec ghostty --title="~yazi~" -e yazi
- $mod+w exec firefox
+ $mod+f exec ~/.local/bin/yazi-open
+ $mod+w exec chromium
  $mod+v exec sh -c "killall -q pavucontrol; pavucontrol"
  $mod+m exec sh -c "killall -q pamac-manager; pamac-manager"
  $mod+q kill
  $mod+d exec $menu
- $mod+Shift+p exec pkexec gpu_power_switch
+ #$mod+Shift+p exec pkexec gpu_power_switch
  $mod+Shift+c reload
  $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'
  $mod+r mode "resize"
@@ -198,8 +202,7 @@ bindsym $mod+f12 exec qalculate-gtk
 bindsym $mod+f3 exec pactl set-sink-volume @DEFAULT_SINK@ +10%
 bindsym $mod+f2 exec pactl set-sink-volume @DEFAULT_SINK@ -10%
 bindsym $mod+f4 exec ~/.config/waybar/modules/toggle_mute.sh
-bindsym $mod+f1 exec pactl set-source-mute alsa_input.pci-0000_0a_00.4.analog-stereo toggle
-bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym $mod+f1 exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 bindsym XF86MonBrightnessDown exec light -U 5
 bindsym XF86MonBrightnessUp exec light -A 5
 bindsym Print exec grim $(xdg-user-dir PICTURES)/$(date +'%Y-%m-%d-%H%M%S_grim.png')
@@ -249,7 +252,7 @@ bindsym button2 kill
 # Workspaces:
 #
     # switch to workspace
-    bindsym $mod+1 workspace 1:  
+    bindsym $mod+1 workspace 1: 
     bindsym $mod+2 workspace 2: 
     bindsym $mod+3 workspace 3: 
     bindsym $mod+4 workspace 4: 
@@ -285,7 +288,7 @@ workspace_layout tabbed
     # Switch the current container between different layout styles
     #bindsym $mod+minus layout stacking
     #bindsym $mod+t layout tabbed
-    bindsym $mod+Tab layout toggle split tabbed 
+    bindsym $mod+Tab layout toggle split tabbed
 
     # Make the current focus fullscreen
     bindsym $mod+return fullscreen
@@ -338,14 +341,14 @@ mode "resize" {
 # Read `man 5 sway-bar` for more information about this section.
 
 bar {
-    swaybar_command swaybar
-    status_command while ~/.config/swaybar/status.sh; do sleep 1; done
-    height 28
-    font pango:Ubuntu 11
-colors {
-        background #1e1a1f
-    }
-    tray_output none
+    swaybar_command waybar
+#    status_command while ~/.config/swaybar/status.sh; do sleep 1; done
+#    height 28
+#    font pango:Ubuntu 11
+#colors {
+#        background #1e1a1f
+#    }
+#    tray_output none
 }
 
 include /etc/sway/config.d/*
