@@ -5,7 +5,7 @@
 @define-color fg #E5E9F0;
 @define-color muted #B8C8D8;
 * { border: none; border-radius: 0; font-family: "Ubuntu Medium"; font-size: 14px; min-height: 0; }
-window#waybar { background: @bg; color: @fg; border-top: 1px solid #465C70; }
+window#waybar { background: @bg; color: @fg; }
 #workspaces button { padding: 0 9px; color: #8293A3; background: @surface; }
 #workspaces button.focused { background: @active; color: #F5F7FA; font-weight: normal; }
 #workspaces button:hover { background: #435A70; color: #E5E9F0; box-shadow: none; text-shadow: none; }

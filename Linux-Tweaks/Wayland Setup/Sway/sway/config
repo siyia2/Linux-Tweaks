@@ -46,7 +46,7 @@ seat seat0 xcursor_theme Pulse-Glass-Sapphire-Regular
 set $gnome-schema org.gnome.desktop.interface
 exec_always {
     gsettings set $gnome-schema gtk-theme 'Breeze-Dark'
-    gsettings set $gnome-schema font-name 'Ubuntu 11'
+    gsettings set $gnome-schema font-name 'Adwaita Sans 11'
     gsettings set $gnome-schema color-scheme 'prefer-dark'
     gsettings set $gnome-schema cursor-theme 'Pulse-Glass-Sapphire-Regular'
     gsettings set org.gnome.desktop.wm.preferences button-layout ''
@@ -96,9 +96,9 @@ client.focused_inactive	$indicator-unfocused			$unfocused-bg-color				$text-colo
 
 ### GAPS
 
-gaps inner 6
-gaps outer -3
-default_border pixel 2
+gaps inner 2
+gaps outer -2
+default_border pixel 3
 
 
 ### STARTUP PROGRAMS

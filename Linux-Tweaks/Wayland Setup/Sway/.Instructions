@@ -43,7 +43,7 @@ gedit
 geany (text editor)
 
 ## Desktop appearance
-Breeze-Dark GTK theme, Ubuntu 11 GTK font, Ubuntu Medium Sway/Waybar fonts.
+Breeze-Dark GTK theme, Adwaita Sans 11 GTK font, Ubuntu Medium Sway/Waybar fonts.
 Wallpaper rotation uses /mnt/Data/.wp every hour; edit sway/wallpaper-rotate.sh for your own directory.
 Install util-linux (flock), coreutils (shuf), findutils, jq and lm_sensors as needed.
 Log out and back in after deployment to start wallpaper rotation. Review hardware sensor paths, network interface and startup applications before use.

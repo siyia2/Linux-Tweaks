@@ -258,7 +258,7 @@
 	"on-click-middle":"~/.config/waybar/modules/toggle_mute.sh",
     "on-click": "pavucontrol",
 	"tooltip": true,
-    "tooltip-format": "{desc}\nVolume: {volume}%\nClick to open audio settings\nMiddle-click to toggle output mute (also mutes microphone)\nScroll to adjust volume by 5%"
+    "tooltip-format": "Volume: {volume}%\nClick to open audio settings\nMiddle-click to toggle output mute (also mutes microphone)\nScroll to adjust volume by 5%"
 },
 // CLOCK/DATE STUFF
     "clock": {
