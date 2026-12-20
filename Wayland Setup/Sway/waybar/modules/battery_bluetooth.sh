@@ -3,7 +3,7 @@
 info=$(bluetoothctl info 40:72:18:2B:75:18)
 battery=$(printf '%s\n' "$info" | awk -F '[()]' '/Battery Percentage/ {print $2; exit}')
 if [[ ! $battery =~ ^[0-9]{1,3}$ ]] || (( 10#$battery > 100 )); then
-    printf '%s\n' '{"text":"-","tooltip":"Bluetooth battery unavailable\nClick to open Bluetooth Manager","class":"unavailable"}'
+    printf '%s\n' '{"text":"","tooltip":"Bluetooth battery unavailable\nClick to open Bluetooth Manager","class":"unavailable"}'
     exit 0
 fi
 battery=$((10#$battery))
@@ -27,4 +27,4 @@ name=${name//\\/\\\\}
 name=${name//\"/\\\"}
 name=${name//$'\t'/\\t}
 name=${name//$'\r'/\\r}
-printf '{"text":"%s%%","tooltip":"%s\\nBluetooth battery: %s%%\\nClick to open Bluetooth Manager","class":"%s"}\n' "$battery" "$name" "$battery" "$state"
+printf '{"text":"%s","tooltip":"%s\\nBluetooth battery: %s%%\\nClick to open Bluetooth Manager","class":"%s"}\n' "$battery" "$name" "$battery" "$state"

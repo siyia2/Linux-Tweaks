@@ -16,4 +16,5 @@ while true; do
             *) printf '%s\n' '{"text":"--","tooltip":"Keyboard layout: Unknown\nClick or Alt+Shift: Switch"}' ;;
         esac
     fi
+    sleep 1
 done

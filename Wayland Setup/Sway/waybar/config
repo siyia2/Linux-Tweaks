@@ -1,7 +1,7 @@
 {
     "position": "bottom",
     "layer": "bottom",
-
+    	
 	"height": 30,
     //"modules-left": ["hyprland/workspaces"],
     //"modules-left": ["dwl/tags"],
@@ -210,7 +210,7 @@
 		"tooltip": true,
     "return-type": "json",
 		"exec": "~/.config/waybar/modules/battery_bluetooth.sh",
-		"format": "🔋{}",
+		"format": "🔋{}%",
 		"on-click": "blueman-manager",
 
 },
@@ -257,7 +257,7 @@
 	"on-scroll-up":"pactl set-sink-volume @DEFAULT_SINK@ +5%",
 	"on-click-middle":"~/.config/waybar/modules/toggle_mute.sh",
     "on-click": "pavucontrol",
-	"tooltip": false,
+	"tooltip": true,
     "tooltip-format": "Volume: {volume}%\nClick to open audio settings\nMiddle-click to toggle output mute (also mutes microphone)\nScroll to adjust volume by 5%"
 },
 // CLOCK/DATE STUFF
@@ -265,7 +265,7 @@
         "format": "{:L%a, %d %b %H:%M}",
         "format-alt": "{:L%A, %d %B, %Y (%R)}",
         "tooltip": true,
-        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle calendar\nScroll: Navigate",
+        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle year view\nScroll: Navigate",
         "locale": "el_GR.UTF-8",
         "calendar": {
             "mode": "month",
