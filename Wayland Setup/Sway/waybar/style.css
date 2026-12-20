@@ -43,8 +43,8 @@ tooltip label { color: @fg; }
 
 /* Network connection state. */
 #custom-network { background: #30433F; color: @fg; }
-#custom-network.no-internet { background: #484333; color: @fg; }
-#custom-network.disconnected { background: #483538; color: @fg; }
+#custom-network.no-internet { background: #383528; color: @fg; }
+#custom-network.disconnected { background: #39282C; color: @fg; }
 
 /* Bluetooth battery charge states. */
 #custom-bt_battery.low { background: #D4A72C; color: #1B2632; }
