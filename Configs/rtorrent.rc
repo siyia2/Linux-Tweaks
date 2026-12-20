@@ -70,7 +70,8 @@ method.set_key = event.download.erased,delete_erased,"execute=rm,-rf,--,$d.base_
 
 ## Logging
 method.insert = cfg.logfile,private|const|string,(cat,"/mnt/HDD/.rtorrent/log/rtorrent-",(system.time),".log")
-log.execute = /mnt/HDD/.rtorrent/log/execute.log
-log.open_file = "log",(cfg.logfile)
-log.add_output = "info","log"
-print = (cat,"Logging to ",(cfg.logfile))
+#log.execute = /mnt/HDD/.rtorrent/log/execute.log
+#log.open_file = "log",(cfg.logfile)
+#log.add_output = "info","log"
+#log.add_output = "events", "log"
+#print = (cat,"Logging to ",(cfg.logfile))
