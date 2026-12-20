@@ -69,7 +69,7 @@ view.sort = main
 method.set_key = event.download.erased,delete_erased,"execute=rm,-rf,--,$d.base_path="
 
 ## Logging
-method.insert = cfg.logfile,private|const|string,(cat,"/mnt/HDD/.rtorrent/log/rtorrent-",(system.time),".log")
+#method.insert = cfg.logfile,private|const|string,(cat,"/mnt/HDD/.rtorrent/log/rtorrent-",(system.time),".log")
 #log.execute = /mnt/HDD/.rtorrent/log/execute.log
 #log.open_file = "log",(cfg.logfile)
 #log.add_output = "info","log"
