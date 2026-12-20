@@ -15,7 +15,7 @@ palette = 12=#1a8fff
 palette = 13=#fd28ff
 palette = 14=#14ffff
 palette = 15=#ffffff
-background = #181C20
+background = #171B1F
 foreground = #C8D2DC
 
 cursor-color = #1793D1
@@ -48,7 +48,7 @@ cursor-click-to-move = true
 
 #theme = Darkside
 window-theme = dark
-background-opacity = 0.93
+background-opacity = 0.90
 bold-is-bright = "true"
 font-family = Inconsolata
 font-family-bold = Inconsolata
