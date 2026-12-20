@@ -33,7 +33,7 @@ deploy_configs() {
     done
     for name in "${names[@]}"; do
         case $name in
-            zshrc|rtorrent.rc) target="$HOME/.$name" ;;
+            zshrc|.rtorrent.rc) target="$HOME/$name" ;;
             *) target="$CONFIG/$name" ;;
         esac
         # Copy into parent to merge existing directories without nesting them.
