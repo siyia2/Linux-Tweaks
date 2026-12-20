@@ -6,6 +6,35 @@ prev_rx=0 prev_tx=0 prev_time=0
 rate() {
     awk -v n="$1" 'BEGIN { if(n>=1000000) printf "%.1f MB/s",n/1000000; else if(n>=1000) printf "%.1f KB/s",n/1000; else printf "%.0f B/s",n }'
 }
+state_dir=$(mktemp -d) || exit 1
+state=$state_dir/status
+probe_pid=
+stop_probe() {
+    if [[ -n $probe_pid ]]; then
+        kill "$probe_pid" 2>/dev/null || :
+        wait "$probe_pid" 2>/dev/null || :
+        probe_pid=
+    fi
+    rm -f "$state" "$state.tmp"
+}
+trap 'stop_probe; rm -rf "$state_dir"' EXIT
+trap 'exit 0' TERM INT HUP
+probe_loop() {
+    local a b sleeper ok start delay
+    trap 'kill "$a" "$b" "$sleeper" 2>/dev/null || :; exit 0' TERM INT HUP
+    while :; do
+        start=$SECONDS
+        curl -fsS --connect-timeout 2 --max-time 3 https://www.cloudflare.com/cdn-cgi/trace >/dev/null 2>&1 & a=$!
+        curl -fsS --connect-timeout 2 --max-time 3 https://connectivitycheck.gstatic.com/generate_204 >/dev/null 2>&1 & b=$!
+        ok=0
+        wait "$a" && ok=1
+        wait "$b" && ok=1
+        printf '%s\n' "$ok" > "$state.tmp"
+        mv -f "$state.tmp" "$state"
+        delay=$((5 - (SECONDS - start)))
+        if (( delay > 0 )); then sleep "$delay" & sleeper=$!; wait "$sleeper"; fi
+    done
+}
 while :; do
     carrier=0
     if [[ -r $base/carrier ]]; then
@@ -13,15 +42,18 @@ while :; do
     fi
     if [[ $carrier != 1 ]]; then
         printf '%s\n' '{"text":"✖️","class":"disconnected","tooltip":"Network connection\nStatus: Disconnected\nNo active connection on the configured interface."}'
+        if [[ -n $probe_pid ]]; then stop_probe; fi
         prev_time=0
     else
-        curl -fsS --connect-timeout 2 --max-time 3 https://www.cloudflare.com/cdn-cgi/trace >/dev/null 2>&1 & a=$!
-        curl -fsS --connect-timeout 2 --max-time 3 https://connectivitycheck.gstatic.com/generate_204 >/dev/null 2>&1 & b=$!
-        ok=0
-        wait "$a" && ok=1
-        wait "$b" && ok=1
-        class=no-internet status='No Internet access'
-        if (( ok )); then class=connected; status=Connected; fi
+        if [[ -z $probe_pid ]]; then
+            probe_loop &
+            probe_pid=$!
+        fi
+        class=connected status=Connected
+        if [[ -r $state ]]; then
+            read -r result < "$state"
+            if [[ $result == 0 ]]; then class=no-internet status='No Internet access'; fi
+        fi
         ipaddr=$(ip -o -4 addr show dev "$iface" scope global | awk 'NR==1 {print $4}')
         read -r rx < "$base/statistics/rx_bytes" || rx=0
         read -r tx < "$base/statistics/tx_bytes" || tx=0
