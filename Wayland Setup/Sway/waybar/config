@@ -265,7 +265,7 @@
         "format": "{:L%a, %d %b %H:%M}",
         "format-alt": "{:L%A, %d %B, %Y (%R)}",
         "tooltip": true,
-        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle year view\nScroll: Navigate",
+        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle calendar\nScroll: Navigate",
         "locale": "el_GR.UTF-8",
         "calendar": {
             "mode": "month",
