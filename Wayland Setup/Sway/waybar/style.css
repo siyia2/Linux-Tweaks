@@ -11,11 +11,11 @@ window#waybar { background: @bg; color: @fg; }
 #workspaces button:hover { background: #435A70; color: #E5E9F0; box-shadow: none; text-shadow: none; }
 #workspaces button.focused:hover { background: #36ADE8; color: #F5F7FA; }
 #workspaces button.urgent, #workspaces button.urgent:hover { background: #A63D40; color: @fg; }
-#memory, #custom-vram, #custom-zram, #custom-cpu, #cpu, #custom-temperature, #custom-cpufan, #custom-gpusage, #custom-gputemp, #custom-gpufan, #custom-kernel, #custom-mesa, #custom-bt_battery, #pulseaudio, #custom-mic, #network, #custom-kb, #clock, #mode, #battery { padding: 0 5px; }
+#memory, #custom-vram, #custom-zram, #custom-cpu, #cpu, #custom-temperature, #custom-cpufan, #custom-gpusage, #custom-gputemp, #custom-gpufan, #custom-kernel, #custom-mesa, #custom-bt_battery, #pulseaudio, #custom-mic, #custom-network, #custom-kb, #clock, #mode, #battery { padding: 0 5px; }
 #memory, #custom-gpusage { padding-left: 9px; }
 #memory, #custom-vram, #custom-zram, #cpu, #custom-temperature, #custom-gpusage, #custom-gputemp { color: @fg; font-weight: normal; }
 #custom-cpu { color: @arch; font-weight: bold; padding-left: 9px; }
-#custom-zram, #custom-cpufan, #custom-gpufan, #custom-mesa, #custom-mic, #network { border-right: 1px solid #465C70; padding-right: 9px; }
+#custom-zram, #custom-cpufan, #custom-gpufan, #custom-mesa, #custom-network { border-right: 1px solid #465C70; padding-right: 9px; }
 #custom-cpufan, #custom-gpufan, #custom-kernel, #custom-mesa { color: @muted; }
 #custom-kb { background: @active; color: #FFFFFF; font-weight: bold; margin: 0; padding: 0 5px; }
 #clock { background: #34495E; color: @fg; font-weight: bold; margin: 0; padding: 0 10px; }
@@ -42,8 +42,9 @@ tooltip label { color: @fg; }
 #memory { border-left: 1px solid #465C70; }
 
 /* Network connection state. */
-#network { background: #30433F; color: @fg; }
-#network.disconnected { background: #A63D40; color: #FFFFFF; }
+#custom-network { background: #30433F; color: @fg; }
+#custom-network.no-internet { background: #484333; color: @fg; }
+#custom-network.disconnected { background: #483538; color: @fg; }
 
 /* Bluetooth battery charge states. */
 #custom-bt_battery.low { background: #D4A72C; color: #1B2632; }

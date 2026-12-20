@@ -1,13 +1,13 @@
 {
     "position": "bottom",
     "layer": "bottom",
-    	
+
 	"height": 30,
     //"modules-left": ["hyprland/workspaces"],
     //"modules-left": ["dwl/tags"],
 	"modules-left": ["sway/workspaces"],
     "modules-center": ["memory", "custom/vram", "custom/zram","custom/cpu","cpu","custom/temperature","custom/cpufan","custom/gpusage","custom/gputemp","custom/gpufan"],
-    "modules-right": ["custom/kernel","custom/mesa","custom/bt_battery","pulseaudio","custom/mic","network","custom/kb","clock"],
+    "modules-right": ["custom/kernel","custom/mesa","custom/bt_battery","pulseaudio","custom/mic","custom/network","custom/kb","clock"],
     "sway/window": {
         "max-length": 1920
     },
@@ -210,25 +210,18 @@
 		"tooltip": true,
     "return-type": "json",
 		"exec": "~/.config/waybar/modules/battery_bluetooth.sh",
-		"format": "🔋{}%",
+		"format": "🔋{}",
 		"on-click": "blueman-manager",
 
 },
 
 
-"network": {
-    "interval": 2,
-    "interface": "enp5s0",
-    "format": "{ipaddr}",
-    "format-wifi": "{essid} ({signalStrength}%) ",
-    "format-ethernet": "🔗",
-    "format-disconnected": "✖️",
-    "tooltip-format": "Network interface: {ifname}\nLocal IP address: {ipaddr}",
-    "tooltip-format-ethernet": "Wired network\nStatus: Connected\nInterface: {ifname}\nLocal IP address: {ipaddr}/{cidr}\nDownload: {bandwidthDownBytes}\nUpload: {bandwidthUpBytes}",
-    "tooltip-format-wifi": "Wireless network\nStatus: Connected\nNetwork: {essid}\nInterface: {ifname}\nLocal IP address: {ipaddr}/{cidr}\nSignal strength: {signalStrength}%\nFrequency: {frequency} GHz\nDownload: {bandwidthDownBytes}\nUpload: {bandwidthUpBytes}",
-    "tooltip-format-disconnected": "Network connection\nStatus: Disconnected\nNo active connection on the configured interface.",
-    "tooltip-format-linked": "Network connection\nStatus: Link detected, no IP address\nInterface: {ifname}",
-	"tooltip": true
+"custom/network": {
+    "format": "{}",
+    "exec": "~/.config/waybar/modules/network_status.sh",
+    "return-type": "json",
+    "tooltip": true,
+    "restart-interval": 2
 },
 
   "custom/mic": {
@@ -257,7 +250,7 @@
 	"on-scroll-up":"pactl set-sink-volume @DEFAULT_SINK@ +5%",
 	"on-click-middle":"~/.config/waybar/modules/toggle_mute.sh",
     "on-click": "pavucontrol",
-	"tooltip": true,
+	"tooltip": false,
     "tooltip-format": "Volume: {volume}%\nClick to open audio settings\nMiddle-click to toggle output mute (also mutes microphone)\nScroll to adjust volume by 5%"
 },
 // CLOCK/DATE STUFF
@@ -265,7 +258,7 @@
         "format": "{:L%a, %d %b %H:%M}",
         "format-alt": "{:L%A, %d %B, %Y (%R)}",
         "tooltip": true,
-        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle year view\nScroll: Navigate",
+        "tooltip-format": "<span font_desc='Ubuntu Mono 12' fallback='false'>{calendar}</span>\n\nClick: Date format\nRight-click: Toggle calendar\nScroll: Navigate",
         "locale": "el_GR.UTF-8",
         "calendar": {
             "mode": "month",
