@@ -41,7 +41,7 @@ while :; do
         { read -r carrier < "$base/carrier"; } 2>/dev/null || carrier=0
     fi
     if [[ $carrier != 1 ]]; then
-        printf '%s\n' '{"text":"✖️","class":"disconnected","tooltip":"Network connection\nStatus: Disconnected\nNo active connection on the configured interface."}'
+        printf '%s\n' '{"text":"⛓️‍💥","class":"disconnected","tooltip":"Network connection\nStatus: Disconnected\nNo active connection on the configured interface."}'
         if [[ -n $probe_pid ]]; then stop_probe; fi
         prev_time=0
     else
