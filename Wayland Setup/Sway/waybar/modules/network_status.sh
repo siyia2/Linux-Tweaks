@@ -49,10 +49,10 @@ while :; do
             probe_loop &
             probe_pid=$!
         fi
-        class=connected status=Connected
+        class=connected status=Connected icon=🔗
         if [[ -r $state ]]; then
             read -r result < "$state"
-            if [[ $result == 0 ]]; then class=no-internet status='No Internet access'; fi
+            if [[ $result == 0 ]]; then class=no-internet status='No Internet access' icon='🔗!'; fi
         fi
         ipaddr=$(ip -o -4 addr show dev "$iface" scope global | awk 'NR==1 {print $4}')
         read -r rx < "$base/statistics/rx_bytes" || rx=0
@@ -66,7 +66,7 @@ while :; do
             up=$(( (tx-prev_tx)*100/(now-prev_time) ))
         fi
         prev_rx=$rx prev_tx=$tx prev_time=$now
-        printf '{"text":"🔗","class":"%s","tooltip":"Wired network\\nStatus: %s\\nInterface: %s\\nLocal IP address: %s\\nDownload: %s\\nUpload: %s"}\n' "$class" "$status" "$iface" "${ipaddr:-Unavailable}" "$(rate "$down")" "$(rate "$up")"
+        printf '{"text":"%s","class":"%s","tooltip":"Wired network\\nStatus: %s\\nInterface: %s\\nLocal IP address: %s\\nDownload: %s\\nUpload: %s"}\n' "$icon" "$class" "$status" "$iface" "${ipaddr:-Unavailable}" "$(rate "$down")" "$(rate "$up")"
     fi
     sleep 2
 done
