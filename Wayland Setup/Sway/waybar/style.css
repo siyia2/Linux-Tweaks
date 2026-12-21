@@ -42,7 +42,7 @@ tooltip label { color: @fg; }
 #memory { border-left: 1px solid #465C70; }
 
 /* Network connection state. */
-#custom-network { background: #30433F; color: @fg; }
+#custom-network { background: #30433F; color: @fg; min-width: 24px; }
 #custom-network.no-internet { background: #383528; color: @fg; }
 #custom-network.disconnected { background: #39282C; color: @fg; }
 
