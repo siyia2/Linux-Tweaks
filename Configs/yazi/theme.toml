@@ -6,7 +6,7 @@ find_position = { fg = "#1793D1", bold = true }
 marker_copied = { fg = "#98C379", bg = "#98C379" }
 marker_cut = { fg = "#E06C75", bg = "#E06C75" }
 marker_marked = { fg = "#56B6C2", bg = "#56B6C2" }
-marker_selected = { fg = "#1793D1", bg = "#1793D1" }
+marker_selected = { fg = "#E5C07B", bg = "#E5C07B" }
 count_copied = { fg = "#101418", bg = "#98C379" }
 count_cut = { fg = "#101418", bg = "#E06C75" }
 count_selected = { fg = "#FFFFFF", bg = "#1476A8" }
