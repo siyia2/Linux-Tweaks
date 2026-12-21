@@ -35,9 +35,9 @@ perm_exec = { fg = "#98C379" }
 perm_sep = { fg = "#667583" }
 
 [indicator]
-parent = { fg = "#DCE7EF", bg = "#253746" }
-current = { fg = "#FFFFFF", bg = "#1476A8", bold = true }
-preview = { fg = "#DCE7EF", bg = "#253746" }
+parent = { bg = "#35414C" }
+current = { bg = "#475563", bold = true }
+preview = { bg = "#35414C" }
 
 [filetype]
 rules = [
@@ -71,7 +71,7 @@ rules = [
     # Directories
     { url = "*/", is = "link", fg = "#56B6C2" },
     { url = "*/", is = "hidden", fg = "#658CA5" },
-    { url = "*/", fg = "#1793D1" },
+    { url = "*/", fg = "#209AD8" },
 ]
 
 [icon]
@@ -133,7 +133,7 @@ exts = [
 conds = [
     { if = "orphan", text = "󰌺", fg = "#E06C75" },
     { if = "link", text = "", fg = "#56B6C2" },
-    { if = "dir", text = "", fg = "#1793D1" },
+    { if = "dir", text = "", fg = "#209AD8" },
     { if = "exec", text = "", fg = "#98C379" },
     { if = "!dir", text = "", fg = "#C8D2DC" },
 ]
