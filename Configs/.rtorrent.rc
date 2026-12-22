@@ -64,8 +64,9 @@ schedule = watch_directory_Downloads,10,10,"load.start=/mnt/HDD/Downloads/*.torr
 
 ## Main view: activity and status priority
 method.insert = sort_priority,simple,"if=(d.down.rate),0,(if,(d.complete),(if,(d.up.rate),3,4),(if,(d.is_active),1,(if,(d.is_open),5,2)))"
-view.sort_current = main,((less,((sort_priority))))
-view.sort_new = main,((less,((sort_priority))))
+method.insert = sort_secondary,simple,"if=(d.down.rate),(d.down.rate),(if,(d.complete),(d.up.rate),(if,(d.is_active),(math.div,(math.mul,(d.completed_chunks),10000),(math.max,1,(d.size_chunks))),0))"
+view.sort_current = main,((or,((less,((sort_priority)))),((and,((equal,((sort_priority)))),((or,((greater,((sort_secondary)))),((and,((equal,((sort_secondary)))),((less,((d.name))))))))))))
+view.sort_new = main,((or,((less,((sort_priority)))),((and,((equal,((sort_priority)))),((or,((greater,((sort_secondary)))),((and,((equal,((sort_secondary)))),((less,((d.name))))))))))))
 view.sort = main
 schedule = sort_main,5,5,((view.sort,main))
 
