@@ -48,6 +48,21 @@ rules = [
     # Executables
     { url = "*", is = "exec", fg = "#98C379" },
 
+    # Disk images
+    { url = "*.iso", fg = "#8FAFC4" },
+    { url = "*.bin", fg = "#B5B879" },
+    { url = "*.img", fg = "#B5B879" },
+    { url = "*.mdf", fg = "#B5B879" },
+    { url = "*.nrg", fg = "#B5B879" },
+    { url = "*.cdi", fg = "#B5B879" },
+    { url = "*.pdi", fg = "#B5B879" },
+    { url = "*.bwi", fg = "#B5B879" },
+    { url = "*.b5i", fg = "#B5B879" },
+    { url = "*.daa", fg = "#B5B879" },
+    { url = "*.gbi", fg = "#B5B879" },
+    { url = "*.uif", fg = "#B5B879" },
+    { url = "*.ccd", fg = "#B5B879" },
+
     # Images
     { mime = "image/*", fg = "#E5C07B" },
     # Videos & Audio
@@ -122,11 +137,19 @@ globs = [
 ]
 
 exts = [
-    { name = "iso", text = "", fg = "#1793D1" },
-    { name = "bin", text = "", fg = "#1793D1" },
-    { name = "img", text = "", fg = "#1793D1" },
-    { name = "mdf", text = "", fg = "#1793D1" },
-    { name = "nrg", text = "", fg = "#1793D1" },
+    { name = "iso", text = "", fg = "#8FAFC4" },
+    { name = "bin", text = "󰋊", fg = "#B5B879" },
+    { name = "img", text = "󰋊", fg = "#B5B879" },
+    { name = "mdf", text = "󰋊", fg = "#B5B879" },
+    { name = "nrg", text = "󰋊", fg = "#B5B879" },
+    { name = "cdi", text = "󰋊", fg = "#B5B879" },
+    { name = "pdi", text = "󰋊", fg = "#B5B879" },
+    { name = "bwi", text = "󰋊", fg = "#B5B879" },
+    { name = "b5i", text = "󰋊", fg = "#B5B879" },
+    { name = "daa", text = "󰋊", fg = "#B5B879" },
+    { name = "gbi", text = "󰋊", fg = "#B5B879" },
+    { name = "uif", text = "󰋊", fg = "#B5B879" },
+    { name = "ccd", text = "󰋊", fg = "#B5B879" },
 ]
 
 # Fallback icons for files without a specific icon match.
