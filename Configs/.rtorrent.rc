@@ -63,9 +63,9 @@ schedule = low_diskspace,15,60,((close_low_diskspace,1000M))
 schedule = session_save,1200,14400,((session.save))
 schedule = watch_directory_Downloads,10,10,"load.start=/mnt/HDD/Downloads/*.torrent,d.directory.set=/mnt/HDD/Torrents/"
 
-## Main view: incomplete torrents first
-view.sort_current = main,less=d.complete=
-view.sort_new = main,less=d.complete=
+## Main view: prioritize active transfers
+view.sort_current = main,"less=d.complete=,greater=d.down.rate=,greater=d.up.rate="
+view.sort_new = main,"less=d.complete=,greater=d.down.rate=,greater=d.up.rate="
 view.sort = main
 schedule = sort_main,5,5,((view.sort,main))
 
