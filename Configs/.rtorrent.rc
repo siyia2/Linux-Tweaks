@@ -18,10 +18,9 @@ network.bind_address.set = 172.16.0.2
 network.listen.port.range.set = 50000-50100
 network.listen.port.random.set = yes
 dht.mode.set = auto
-dht.port.set = 6881
+dht.override_port.set = 6881
 protocol.pex.set = yes
-trackers.use_udp.set = yes
-protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
+protocol.encryption.set = prefer
 network.http.dns_cache_timeout.set = 0
 
 ## Transfer rates (KiB/s; 0 = unlimited)
@@ -63,9 +62,10 @@ schedule = low_diskspace,15,60,((close_low_diskspace,1000M))
 schedule = session_save,1200,14400,((session.save))
 schedule = watch_directory_Downloads,10,10,"load.start=/mnt/HDD/Downloads/*.torrent,d.directory.set=/mnt/HDD/Torrents/"
 
-## Main view: prioritize active transfers
-view.sort_current = main,"less=d.complete=,greater=d.down.rate=,greater=d.up.rate="
-view.sort_new = main,"less=d.complete=,greater=d.down.rate=,greater=d.up.rate="
+## Main view: activity and status priority
+method.insert = sort_priority,simple,"if=(d.down.rate),0,(if,(d.complete),(if,(d.up.rate),3,4),(if,(d.is_active),1,(if,(d.is_open),5,2)))"
+view.sort_current = main,((less,((sort_priority))))
+view.sort_new = main,((less,((sort_priority))))
 view.sort = main
 schedule = sort_main,5,5,((view.sort,main))
 
