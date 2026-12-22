@@ -72,7 +72,7 @@
 
 
 "custom/kernel": {
-  "restart-interval": 99,
+  "interval": "once",
   "exec": "uname -r | cut -d '-' -f1",
   "format": "🐧 {}",
    "on-click": "pamac-manager",
@@ -81,7 +81,7 @@
 },
 
 "custom/mesa": {
-  	"restart-interval": 99,
+  	"interval": "once",
   "exec": "glxinfo -B | sed -n 's/^ *Version: *//p' | head -n1",
   "format": "⚙️ {}",
     "on-click": "pamac-manager",
