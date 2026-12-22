@@ -76,57 +76,57 @@ rules = [
 
 [icon]
 globs = [
-    { url = "*.mp4", text = "🎬" },
-    { url = "*.mkv", text = "🎬" },
-    { url = "*.avi", text = "🎬" },
-    { url = "*.mov", text = "🎬" },
-    { url = "*.webm", text = "🎬" },
-    { url = "*.flv", text = "🎬" },
-    { url = "*.zip", text = "📦" },
-    { url = "*.rar", text = "📦" },
-    { url = "*.tar", text = "📦" },
-    { url = "*.tar.gz", text = "📦" },
-    { url = "*.tar.xz", text = "📦" },
-    { url = "*.tar.bz2", text = "📦" },
-    { url = "*.tar.zst", text = "📦" },
-    { url = "*.7z", text = "📦" },
-    { url = "*.xz", text = "📦" },
-    { url = "*.bz2", text = "📦" },
-    { url = "*.gz", text = "📦" },
-    { url = "*.zst", text = "📦" },
-    { url = "*.chd", text = "📦" },
+    { url = "*.mp4", text = "" },
+    { url = "*.mkv", text = "" },
+    { url = "*.avi", text = "" },
+    { url = "*.mov", text = "" },
+    { url = "*.webm", text = "" },
+    { url = "*.flv", text = "" },
+    { url = "*.zip", text = "" },
+    { url = "*.rar", text = "" },
+    { url = "*.tar", text = "" },
+    { url = "*.tar.gz", text = "" },
+    { url = "*.tar.xz", text = "" },
+    { url = "*.tar.bz2", text = "" },
+    { url = "*.tar.zst", text = "" },
+    { url = "*.7z", text = "" },
+    { url = "*.xz", text = "" },
+    { url = "*.bz2", text = "" },
+    { url = "*.gz", text = "" },
+    { url = "*.zst", text = "" },
+    { url = "*.chd", text = "" },
 
     # Specific extension matches
-    { url = "*.txt", text = "📄" },
-    { url = "*.c", text = "📄" },
-    { url = "*.h", text = "📄" },
-    { url = "*.lua", text = "📄" },
-    { url = "*.cpp", text = "📄" },
-    { url = "*.toml", text = "📄" },
-    { url = "*.log", text = "📄" },
-    { url = "*.json", text = "📄" },
+    { url = "*.txt", text = "" },
+    { url = "*.c", text = "" },
+    { url = "*.h", text = "" },
+    { url = "*.lua", text = "" },
+    { url = "*.cpp", text = "" },
+    { url = "*.toml", text = "" },
+    { url = "*.log", text = "" },
+    { url = "*.json", text = "" },
 
     # PDF & Documents (LibreOffice / Microsoft)
-    { url = "*.pdf", text = "📕" },
-    { url = "*.odt", text = "📝" },
-    { url = "*.ods", text = "📊" },
-    { url = "*.odp", text = "📽️" },
-    { url = "*.doc", text = "📝" },
-    { url = "*.docx", text = "📝" },
-    { url = "*.xlsx", text = "📊" },
-    { url = "*.pptx", text = "📽️" },
+    { url = "*.pdf", text = "" },
+    { url = "*.odt", text = "" },
+    { url = "*.ods", text = "" },
+    { url = "*.odp", text = "" },
+    { url = "*.doc", text = "" },
+    { url = "*.docx", text = "" },
+    { url = "*.xlsx", text = "" },
+    { url = "*.pptx", text = "" },
 
     # Matches files with no extension (no dot in the name)
     # Matches any file starting with "new" (e.g., newfile.txt, new_script)
-    { url = "new*", text = "📄" },
+    { url = "new*", text = "" },
 ]
 
 exts = [
-    { name = "iso", text = "💽", fg = "#1793D1" },
-    { name = "bin", text = "📀", fg = "#1793D1" },
-    { name = "img", text = "📀", fg = "#1793D1" },
-    { name = "mdf", text = "📀", fg = "#1793D1" },
-    { name = "nrg", text = "📀", fg = "#1793D1" },
+    { name = "iso", text = "", fg = "#1793D1" },
+    { name = "bin", text = "", fg = "#1793D1" },
+    { name = "img", text = "", fg = "#1793D1" },
+    { name = "mdf", text = "", fg = "#1793D1" },
+    { name = "nrg", text = "", fg = "#1793D1" },
 ]
 
 # Fallback icons for files without a specific icon match.
@@ -137,3 +137,45 @@ conds = [
     { if = "exec", text = "", fg = "#98C379" },
     { if = "!dir", text = "", fg = "#C8D2DC" },
 ]
+
+[which]
+mask = { bg = "#252D35" }
+cand = { fg = "#56B6C2" }
+rest = { fg = "#AAB8C5" }
+desc = { fg = "#C8D2DC" }
+separator_style = { fg = "#667583" }
+
+[input]
+border = { fg = "#414D58" }
+title = { fg = "#1793D1", bold = true }
+value = { fg = "#C8D2DC" }
+selected = { bg = "#475563" }
+
+[confirm]
+border = { fg = "#414D58" }
+title = { fg = "#1793D1", bold = true }
+body = { fg = "#C8D2DC" }
+list = { fg = "#C8D2DC" }
+btn_yes = { fg = "#98C379" }
+btn_no = { fg = "#E06C75" }
+btn_labels = [ "  Yes  ", "  No  " ]
+
+[pick]
+border = { fg = "#414D58" }
+active = { fg = "#C8D2DC", bg = "#475563", bold = true }
+inactive = { fg = "#AAB8C5" }
+
+[notify]
+title_info = { fg = "#1793D1" }
+title_warn = { fg = "#E5C07B" }
+title_error = { fg = "#E06C75" }
+
+[tasks]
+border = { fg = "#414D58" }
+title = { fg = "#1793D1", bold = true }
+hovered = { fg = "#C8D2DC", bg = "#475563", bold = true }
+
+[cmp]
+border = { fg = "#414D58" }
+active = { fg = "#C8D2DC", bg = "#475563" }
+inactive = { fg = "#AAB8C5" }
