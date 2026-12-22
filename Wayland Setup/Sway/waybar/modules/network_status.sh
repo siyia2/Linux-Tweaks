@@ -31,7 +31,7 @@ probe_loop() {
         wait "$b" && ok=1
         printf '%s\n' "$ok" > "$state.tmp"
         mv -f "$state.tmp" "$state"
-        delay=$((5 - (SECONDS - start)))
+        delay=$((30 - (SECONDS - start)))
         if (( delay > 0 )); then sleep "$delay" & sleeper=$!; wait "$sleeper"; fi
     done
 }
