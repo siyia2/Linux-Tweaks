@@ -21,7 +21,7 @@ while swaymsg -t get_outputs 9>&- >/dev/null 2>&1; do
         if IFS= read -r -d '' image < <(printf '%s\0' "${candidates[@]}" | shuf -z -n 1 9>&-); then
             escaped=${image//\\/\\\\}
             escaped=${escaped//\"/\\\"}
-            if swaymsg "output * bg \"$escaped\" fill" 9>&- >/dev/null; then
+            if swaymsg "output * bg \"$escaped\" fill" 9>&- >/dev/null 2>&1; then
                 previous=$image
                 sleep 3600 9>&-
                 continue

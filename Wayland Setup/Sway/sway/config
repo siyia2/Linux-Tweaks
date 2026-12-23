@@ -113,7 +113,7 @@ exec ~/.config/autostart/bluetooth-connect
 #exec swaykbdd
 #exec pactl unload-module 6
 #exec pactl set-sink-volume @DEFAULT_SINK@ 100%
-exec gammastep -c ~/.config/redshift.conf
+exec sh -c 'gammastep -c ~/.config/redshift.conf & pid=$!; swaymsg -t subscribe -m "[\"shutdown\"]" >/dev/null; kill "$pid" 2>/dev/null'
 exec sleep 3 && ghostty --title="~rtorrent~" -e rtorrent
 exec sleep 3 && ghostty --title="~yazi~" -e yazi
 
@@ -188,7 +188,7 @@ bindsym --to-code {
  $mod+d exec $menu
  #$mod+Shift+p exec pkexec gpu_power_switch
  $mod+Shift+c reload
- $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'
+ $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' '~/.config/sway/session-exit.sh'
  $mod+r mode "resize"
 }
 
@@ -223,7 +223,7 @@ bindsym button2 kill
     bindsym $mod+Shift+c reload
 
     # exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' '~/.config/sway/session-exit.sh'
 #
 # Moving around:
 #
