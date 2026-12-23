@@ -1,4 +1,6 @@
 before-sleep 'swaylock -e -f -c 000000'
-timeout 6000 'systemctl suspend'
+lock 'swaylock -e -f -c 000000'
 timeout 905 'swaylock -e -f -c 000000'
+timeout 1205 'swaymsg "output * power off"' resume 'swaymsg "output * power on"'
+timeout 6000 'systemctl suspend'
 after-resume 'swaymsg "output * power on"'
