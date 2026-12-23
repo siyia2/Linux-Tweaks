@@ -24,6 +24,7 @@ set $menu wmenu-run -f "Ubuntu 12" -N "#1B2632" -M "#293B4C" -m "#1793D1" -p wme
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Wallpaper is managed by wallpaper-rotate.sh.
+exec_always ~/.config/sway/wallpaper-restart.sh
 #
 # Example configuration:
 #
@@ -110,7 +111,6 @@ exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 exec mako
 exec ~/.config/autostart/bluetooth-connect
 #exec swaykbdd
-exec ~/.config/sway/wallpaper-rotate.sh
 #exec pactl unload-module 6
 #exec pactl set-sink-volume @DEFAULT_SINK@ 100%
 exec gammastep -c ~/.config/redshift.conf
@@ -156,6 +156,8 @@ for_window [title="Worms Armageddon"] move container to workspace 4:  ; layou
 
 ### POWER MANAGEMENT
 
+exec swayidle -w
+
 
 bindsym $mod+f11 exec swaylock -e -f -c 000000
 
@@ -171,9 +173,7 @@ for_window [app_id="WebCord"] inhibit_idle focus
 for_window [app_id="discord"] inhibit_idle focus
 for_window [app_id="mpv"] inhibit_idle fullscreen
 #
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
+# Idle timeouts and suspend locking are configured in ~/.config/swayidle/config.
 
 ### Key bindings
 #
