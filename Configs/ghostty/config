@@ -18,11 +18,11 @@ palette = 15=#ffffff
 background = #181C20
 foreground = #C8D2DC
 
-cursor-color = #1793D1
-cursor-text = #181C20
+cursor-color = cell-foreground
+cursor-text = cell-background
 
-selection-background = #25465C
-selection-foreground = #E0E6ED
+selection-background = cell-foreground
+selection-foreground = cell-background
 
 minimum-contrast = 0.5
 
@@ -40,16 +40,14 @@ command = /usr/bin/fish
 
 # Cursor settings
 shell-integration-features = no-cursor
-selection-invert-fg-bg = true
 cursor-style = block
 cursor-style-blink = false
-cursor-invert-fg-bg = true
 cursor-click-to-move = true
 
 #theme = Darkside
 window-theme = dark
-background-opacity = 0.90
-bold-is-bright = "true"
+background-opacity = 0.85
+bold-color = bright
 font-family = Inconsolata
 font-family-bold = Inconsolata
 font-family-italic = Inconsolata Expanded
