@@ -47,7 +47,7 @@ tooltip label { color: @fg; }
 #custom-network.disconnected { background: #39282C; color: @fg; }
 
 /* Bluetooth battery charge states. */
-#custom-bt_battery.low { background: #D4A72C; color: #1B2632; }
+#custom-bt_battery.low { background: #C6A54A; color: #1B2632; }
 #custom-bt_battery.critical { background: #A63D40; color: #FFFFFF; }
 
 /* Hardware reading thresholds; label markup retains Arch blue. */
