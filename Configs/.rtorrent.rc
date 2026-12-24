@@ -70,6 +70,9 @@ view.sort_new = main,((or,((less,((sort_priority)))),((and,((equal,((sort_priori
 view.sort = main
 schedule = sort_main,5,5,((view.sort,main))
 
+## Desktop notification on torrent completion
+method.set_key = event.download.finished,notify_completion,"execute.nothrow.bg=/usr/bin/notify-send,--app-name=rTorrent,--icon=dialog-information,--,Download completed,$d.name="
+
 ## Removal behavior (preserved from your original configuration)
 # WARNING: Removing a torrent also permanently deletes its downloaded files.
 # Comment out the next line to remove torrents without deleting their data.
